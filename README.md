@@ -9,6 +9,7 @@ and 206 / 300 / 388-byte signatures. The implementation is described in
 `no_std` and heap-free; the substrate reproduces the SQIsign reference's
 300 known-answer vectors byte for byte. MSRV 1.85.
 
+[![CI](https://github.com/Dustin-Ray/eclipse-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/Dustin-Ray/eclipse-rs/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/eclipse-rs.svg)](https://crates.io/crates/eclipse-rs)
 [![docs.rs](https://docs.rs/eclipse-rs/badge.svg)](https://docs.rs/eclipse-rs)
 [![license](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg)](#license)
