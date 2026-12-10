@@ -96,10 +96,13 @@ fn emit() -> String {
 #[test]
 fn the_levels_are_emitted() {
     let text = emit();
-    let path = format!(
-        "{}/../../lean/Eclipse/Generated/Levels.lean",
-        env!("CARGO_MANIFEST_DIR")
-    );
+    let lean = format!("{}/../../lean", env!("CARGO_MANIFEST_DIR"));
+    if !std::path::Path::new(&lean).is_dir() {
+        // The Lean sources are not part of this repository: nothing to compare.
+        eprintln!("{lean} not present, skipping the Lean wire-format check");
+        return;
+    }
+    let path = format!("{lean}/Eclipse/Generated/Levels.lean");
     if std::env::var("ECLIPSE_WRITE_LEAN").is_ok() || !std::path::Path::new(&path).exists() {
         std::fs::write(&path, &text).unwrap();
         eprintln!("wrote {path}");

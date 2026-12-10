@@ -13,7 +13,7 @@ jobs:
     name: rustfmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
@@ -23,7 +23,7 @@ jobs:
     name: clippy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -34,9 +34,21 @@ jobs:
     name: tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # The `ci` profile is release code generation with thin LTO, so the
       # cryptographic tests run at full speed without the fat-LTO link time.
-      - run: cargo test --workspace --profile ci
+      - name: cargo test
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --workspace --profile ci --no-fail-fast 2>&1 | tee test.log
+      # Failing tests as annotations, so they show on the run page without
+      # opening the full log.
+      - name: Report failing tests
+        if: failure()
+        shell: bash
+        run: |
+          grep -E '^test .* FAILED$|panicked at|^error(\[|:)' test.log | head -40 |
+            while IFS= read -r line; do echo "::error title=cargo test::${line}"; done
