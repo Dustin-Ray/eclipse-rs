@@ -1,0 +1,17 @@
+[package]
+name = "eclipse-ct-bench"
+description = "dudect timing-leak tests of the primitives on the signing path (P17)"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+eclipse-rs = { path = "../../crates/eclipse-rs" }
+eclipse-verify = { workspace = true }
+dudect-bencher = "0.7"
+rand = "0.10"
+hybrid-array = { workspace = true }

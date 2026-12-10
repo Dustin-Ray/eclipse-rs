@@ -1,0 +1,55 @@
+[package]
+name = "eclipse-rs"
+description = "ECLIPSE post-quantum signatures, the prime-degree variant of PRISM with its salt: keygen, sign and verify in pure Rust"
+readme = "../../README.md"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/eclipse-rs"
+keywords.workspace = true
+categories.workspace = true
+# These need files outside the crate (MIKE's implementation in vendor/mike_rs,
+# a dev-dependency by path; the Lean sources): they stay in the repository,
+# the published crate cannot build or run them.
+exclude = [
+    "examples/bitcoin_checklist/",
+    "examples/one_key.rs",
+    "tests/mike_compat.rs",
+    "tests/bitcoin_checklist.rs",
+    "tests/lean_wire.rs",
+]
+
+[dependencies]
+eclipse-verify = { version = "0.1.1", path = "../eclipse-verify" }
+sha3 = { workspace = true }
+
+[dev-dependencies]
+# MIKE as released with the shared level-I set, for the example `one_key` and
+# the tests behind `mike-compat`; never a dependency of the library
+mike_rs = { path = "../../vendor/mike_rs" }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+# OS entropy for the examples' RNG seeds
+getrandom = "0.3"
+
+[features]
+default = []
+round2 = ["eclipse-verify/round2"]
+# The "one key, both roles" test suite against the vendored mike_rs (a MIKE
+# key pair as an ECLIPSE key pair at the shared level-I prime). The library
+# has no code behind this feature; it gates the tests only.
+mike-compat = []
+# The same suite with the vendored mike_rs built for MIKE's own rigorous
+# level-I set (`117 * 2^374 - 1`), the second shipped parameter set.
+mike-compat-rigorous = ["mike-compat", "mike_rs/conservative_parameters"]
+toy = ["eclipse-verify/toy"]
+# ECLIPSE in dimension 4, experimental (`dim4`): see eclipse-verify.
+dim4 = ["eclipse-verify/dim4"]
+
+[[example]]
+name = "bitcoin_checklist"
+required-features = ["mike-compat"]

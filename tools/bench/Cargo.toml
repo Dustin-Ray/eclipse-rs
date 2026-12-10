@@ -1,0 +1,62 @@
+[package]
+name = "eclipse-bench"
+description = "Criterion benchmarks (rdtsc cycles) of salt-PRISM, ECLIPSE and the SQIsign round-3 substrate, and the phase profiler"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+hybrid-array = { workspace = true }
+eclipse-rs = { path = "../../crates/eclipse-rs" }
+eclipse-verify = { workspace = true }
+eclipse-substrate-check = { path = "../../crates/eclipse-substrate-check" }
+# MIKE as released at the shared level-I set, for the "one key, both roles" session
+mike_rs = { path = "../../vendor/mike_rs" }
+sha3 = { workspace = true }
+
+[[bin]]
+name = "one_key_session"
+path = "src/bin/one_key_session.rs"
+
+[[bin]]
+name = "session"
+path = "src/bin/session.rs"
+
+[[bin]]
+name = "dim4_session"
+path = "src/bin/dim4_session.rs"
+required-features = ["dim4"]
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "verify"
+harness = false
+
+[[bench]]
+name = "eclipse"
+harness = false
+
+[[bench]]
+name = "rk"
+harness = false
+
+[[bench]]
+name = "field"
+harness = false
+
+[[bench]]
+name = "mike"
+harness = false
+
+[features]
+round2 = ["eclipse-rs/round2", "eclipse-verify/round2"]
+# ECLIPSE in dimension 4, experimental: the `dim4_session` binary
+dim4 = ["eclipse-rs/dim4", "eclipse-verify/dim4"]
+# mike_rs built for its rigorous level-I set (the fast set otherwise), for the `mike` bench
+conservative = ["mike_rs/conservative_parameters"]

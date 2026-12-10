@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/eclipse-verify",
+    "crates/eclipse-rs",
+    "crates/eclipse-substrate-check",
+    "tools/gen-fp",
+    "tools/gen-precomp",
+    "tools/gen-theta-group",
+    "tools/bench",
+    "tools/ct-bench",
+    # MIKE as released (tensor-MIKE/mike_rs at a pinned commit) with one
+    # parameter set added, for the example and the tests of "one key, both
+    # roles" (vendor/mike_rs/VENDOR.md); the published crates never depend on it
+    "vendor/mike_rs",
+]
+
+[workspace.package]
+version = "0.1.1"
+authors = ["Dustin Ray <dustin.ray@anchorlabs.com>"]
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/Dustin-Ray/eclipse-rs"
+keywords = ["eclipse", "prism", "post-quantum", "isogeny", "signature"]
+categories = ["cryptography", "no-std"]
+
+[workspace.dependencies]
+hybrid-array = "0.4"
+typenum = "1.17"
+subtle = { version = "2", default-features = false }
+zeroize = { version = "1", default-features = false, features = ["derive"] }
+sha3 = { version = "0.10", default-features = false }
+hex-literal = "0.4"
+hex = "0.4"
+aes = { version = "0.8", default-features = false }
+
+eclipse-verify = { path = "crates/eclipse-verify" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+# The test builds in CI: release code generation without the fat link-time
+# optimisation, which is what makes the measured build slow to compile. The
+# benchmarks and the known-answer job stay on `release`.
+[profile.ci]
+inherits = "release"
+lto = "thin"
+codegen-units = 16

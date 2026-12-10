@@ -1,0 +1,12 @@
+[package]
+name = "gen-theta-group"
+description = "Generates the table of changes of level-2 theta structure that the ECLIPSE verifier enumerates (eclipse-verify, theta/group_table.rs)"
+publish = false
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

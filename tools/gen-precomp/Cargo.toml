@@ -1,0 +1,18 @@
+[package]
+name = "gen-precomp"
+description = "Generates the precomputed constants (E0 basis, endomorphism actions, level parameters) for eclipse-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+toy = ["eclipse-verify/toy"]
+
+[dependencies]
+eclipse-verify = { workspace = true, features = ["round2"] }
+hybrid-array = { workspace = true }
+subtle = { workspace = true }
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"

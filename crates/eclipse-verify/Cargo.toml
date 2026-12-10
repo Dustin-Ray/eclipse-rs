@@ -1,0 +1,55 @@
+[package]
+name = "eclipse-verify"
+description = "ECLIPSE signature verification, the prime-degree variant of PRISM on the SQIsign round-3 primes (no_std, zero allocation, pure Rust)"
+readme = "README.md"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/eclipse-verify"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+hybrid-array = { workspace = true }
+typenum = { workspace = true }
+subtle = { workspace = true }
+zeroize = { workspace = true }
+sha3 = { workspace = true }
+# The dimension-4 chain of the feature `dim4`, called on explicit data
+# (`hd::hd_verify_explicit`): pinned to sqisign-rs main as of 2026-12-09
+# (its pull requests 38 and 39 merged) until a release on crates.io
+# carries the entry.
+sqisign-verify = { version = "0.7.0", git = "https://github.com/anchorageoss/sqisign-rs", rev = "389890d5f7f018045eec8310fb0f9dabef9b45cf", default-features = false, features = ["compact"], optional = true }
+
+[dev-dependencies]
+hex-literal = { workspace = true }
+hex = { workspace = true }
+num-bigint = "0.4"
+num-traits = "0.2"
+
+[features]
+default = []
+# SQIsign round-2 primes (5*2^248-1 and 65*2^376-1). Only needed to diff
+# against PRISM_v2, which knows no other parameters. Off by default.
+round2 = []
+# The 17-bit toy prime 5*2^14-1 of the P11 Sage model, verification only:
+# lets the Rust verifier check the model's signatures. Off by default.
+toy = []
+# The enumeration of the group G of changes of theta structure after the
+# derived constant at the verifier's stage 6, for the tests that force it
+# (eclipse-substrate-check, tests/omega_search.rs). Not shipped: the
+# verifier rejects when the constant fails the null-point check.
+omega-search = []
+# The random-bases verification profile (the caller's RNG draws the
+# Miller-Rabin bases, 18 / 28 / 38 rounds): `VerifyOptions::RANDOM` and
+# `SECOND_CHAIN`. Not shipped: a verdict that depends on local randomness
+# is not a verifier of the scheme; the signer's screening still uses
+# `Bases::Random` from its own stream.
+random-bases = []
+# ECLIPSE in dimension 4, experimental: the hash to two squares, the
+# signature format and the verifier with one half-chain (`dim4`). Not the
+# scheme of the paper and not covered by its proof.
+dim4 = ["dep:sqisign-verify"]
