@@ -1,0 +1,13 @@
+ECLIPSE signature of README.md
+
+scheme      ECLIPSE, NIST level I (eclipse-rs 0.1.1, Level1)
+message     the 32-byte SHA-256 digest of README.md, exactly as committed
+sha256      b6ccb91450968365c9ee73f86079d47411fd4d96395368304b2da2544cfb48ec
+public key  (83 bytes)
+8167381fcd2aaf139a502253828749af3eb82effed5347f05cc9c48648f20aa2d791ff71308dac2628cd33766ff60ed5c4b2d58b3c0e30541667edc6ab2a0a3c02bd9a8791b0738c3ad51956085070952e2f04
+signature   (206 bytes)
+06920c0ab385e5e88511189a29e3a3b44bef72f696bd425731a227296da0627efe9db45f9cdcbde520a7810e82d1a028194471695464f173935843ed39c6e3cb5e66ce972263a04479a010a34aa49775f42e02b33a8cac0b99adbd0f9489427b75d25a1bd2a6cbcf51466e01f8ce273c7ad5fd182541acdc1ee6f15d211e975614dbff2601a8ee9e0d164793323d846975eaf3ce554c655bfe013cd2f406b5637247ff39b9b18036ebb7de4c9370ecdc5720b08cb9182a5fe1b93e35865beec5d34115c8c193d79d7e65ef902509
+
+To check: compute sha256 of README.md, then verify the signature over those
+32 raw bytes with eclipse_verify::salt_prism::PublicKey::<Level1>.
+Any change to README.md invalidates this signature.
